@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Schach</title>
+<style>:root{--w:min(96vw,70vh)}body{margin:0;background:#1b1b1b;color:#eee;font-family:sans-serif;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#bd{display:grid;grid-template-columns:repeat(8,1fr);width:var(--w);margin:8px auto;border:3px solid #444}
+.s{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:calc(var(--w)/8*.78);position:relative;text-shadow:0 0 2px #000,0 0 2px #000,0 0 2px #000}
+.l{background:#e8d9b5}.d{background:#b58863}.sel{outline:4px solid #7c3aed;outline-offset:-4px}
+.mv::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#0007}
+button{font-size:16px;padding:10px 14px;margin:4px;border:0;border-radius:8px;background:#7c3aed;color:#fff}#st{font-size:18px;margin-top:8px}</style>
+<div id="st"></div><div id="bd"></div>
+<button id="n">Neustart</button><button id="m">Gegen Computer</button>
+<small style="display:block;color:#999;margin-top:6px">Ohne Rochade und en passant. Bauern werden automatisch zur Dame.</small>
+<script>
+var B,turn,sel,over,vsAI=true;
+function gen(b,s){var r=[],W=s==='w';for(var i=0;i<64;i++){var p=b[i];if(!p||(p===p.toUpperCase())!==W)continue;var t=p.toLowerCase(),x=i%8,y=i>>3;
+if(t==='p'){var d=W?-1:1,st=W?6:1,y1=y+d;if(y1>=0&&y1<8){if(!b[y1*8+x]){r.push([i,y1*8+x]);if(y===st&&!b[(y+2*d)*8+x])r.push([i,(y+2*d)*8+x])}
+[-1,1].forEach(function(dx){var nx=x+dx;if(nx<0||nx>7)return;var q=b[y1*8+nx];if(q&&(q===q.toUpperCase())!==W)r.push([i,y1*8+nx])})}}
+else{var K=[[1,0],[-1,0],[0,1],[0,-1]],D=[[1,1],[1,-1],[-1,1],[-1,-1]];
+var dirs=t==='n'?[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]:t==='r'?K:t==='b'?D:K.concat(D),sl=t==='r'||t==='b'||t==='q';
+dirs.forEach(function(dd){var nx=x+dd[0],ny=y+dd[1];while(nx>=0&&nx<8&&ny>=0&&ny<8){var q=b[ny*8+nx];if(!q)r.push([i,ny*8+nx]);else{if((q===q.toUpperCase())!==W)r.push([i,ny*8+nx]);break}if(!sl)break;nx+=dd[0];ny+=dd[1]}})}}
+return r}
+function mk(b,m){var c=b.slice(),p=c[m[0]];c[m[1]]=p;c[m[0]]='';if(p==='P'&&m[1]<8)c[m[1]]='Q';if(p==='p'&&m[1]>55)c[m[1]]='q';return c}
+function chk(b,s){var ki=b.indexOf(s==='w'?'K':'k');return gen(b,s==='w'?'b':'w').some(function(m){return m[1]===ki})}
+function legal(b,s){return gen(b,s).filter(function(m){return!chk(mk(b,m),s)})}
+function val(b){var v={p:1,n:3,b:3,r:5,q:9,k:0},s=0;b.forEach(function(p){if(p)s+=(p===p.toUpperCase()?-1:1)*v[p.toLowerCase()]});return s}
+function ai(){var best=-1e9,pick=[];legal(B,'b').forEach(function(m){var nb=mk(B,m),rep=legal(nb,'w'),sc;
+if(!rep.length)sc=chk(nb,'w')?1e6:0;else{sc=1e9;rep.forEach(function(r){var v=val(mk(nb,r));if(v<sc)sc=v})}
+sc+=Math.random()*.3;if(sc>best){best=sc;pick=m}});return pick}
+/*UI*/
+var G={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
+function setup(){B=[];'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR'.split('/').forEach(function(r){r.split('').forEach(function(c){if(/\d/.test(c)){for(var i=0;i<+c;i++)B.push('')}else B.push(c)})});turn='w';sel=null;over=false;draw()}
+function draw(){var bd=document.getElementById('bd');bd.innerHTML='';var lm=sel!==null?legal(B,turn).filter(function(m){return m[0]===sel}):[];
+for(var i=0;i<64;i++){var d=document.createElement('div');d.className='s '+((((i>>3)+i)%2)?'d':'l')+(i===sel?' sel':'')+(lm.some(function(m){return m[1]===i})?' mv':'');
+var p=B[i];if(p){d.textContent=G[p.toUpperCase()]+'\uFE0E';d.style.color=p===p.toUpperCase()?'#fff':'#111'}
+d.onclick=(function(i){return function(){click(i)}})(i);bd.appendChild(d)}status()}
+function status(){var ls=legal(B,turn),c=chk(B,turn),t=document.getElementById('st');
+if(!ls.length){over=true;t.textContent=c?'Schachmatt – '+(turn==='w'?'Schwarz':'Weiß')+' gewinnt!':'Patt – Unentschieden'}
+else t.textContent=(turn==='w'?'Weiß':'Schwarz')+' ist am Zug'+(c?' – Schach!':'')}
+function click(i){if(over||(vsAI&&turn==='b'))return;var p=B[i];
+if(sel!==null){var m=legal(B,turn).filter(function(m){return m[0]===sel&&m[1]===i})[0];if(m){play(m);return}}
+sel=(p&&(p===p.toUpperCase())===(turn==='w'))?i:null;draw()}
+function play(m){B=mk(B,m);turn=turn==='w'?'b':'w';sel=null;draw();
+if(!over&&vsAI&&turn==='b')setTimeout(function(){var a=ai();if(a&&a.length)play(a)},350)}
+document.getElementById('n').onclick=setup;
+document.getElementById('m').onclick=function(){vsAI=!vsAI;this.textContent=vsAI?'Gegen Computer':'Zu zweit';setup()};
+setup();
+</script>
