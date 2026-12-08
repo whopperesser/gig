@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Jupiter Incident 2011</title>
+<style>body{margin:0;background:#0b0d1a;color:#cfe;font-family:monospace;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#j{font-size:130px;cursor:pointer;display:inline-block;margin-top:14px}#j:active{transform:scale(.92)}
+button{font-size:16px;padding:12px;margin:5px;border:0;border-radius:8px;background:#2563eb;color:#fff}button:disabled{opacity:.4}
+#l{text-align:left;max-width:560px;margin:10px auto;padding:10px;font-size:14px;height:30vh;overflow:auto;background:#000a;border-radius:8px}</style>
+<h2 id="k"></h2><div>Mission Odyssey 9: 1.000 Keys abbauen</div><div id="j">🪐</div><p id="p"></p>
+<button id="a"></button><button id="b"></button><div id="l"></div>
+<script>
+var k=0,pw=1,au=0,c1=15,c2=40,m=0,win=0,$=function(i){return document.getElementById(i)};
+var L=['Odyssey 9: Landung auf Jupiter-Orbit bestätigt.','O. Algo: Kies-Reserve bei 12 Prozent. Bitte antworten.','Odyssey 9: Notruf Nr. 3. Bohrkopf hängt fest.','O. Algo: Ich habe die Keys gezählt. Es sind nicht genug.','Odyssey 9: Notruf Nr. 7. Bitte Houston, hört ihr uns?','O. Algo: Weiter bohren. Weiter bohren. Weiter bohren.'];
+function ui(){$('k').textContent=Math.floor(k)+' Keys';$('p').textContent=pw+' pro Klick · '+au+' pro Sekunde';
+$('a').textContent='Bohrkopf +1 ('+c1+')';$('a').disabled=k<c1;$('b').textContent='Drohne +2/s ('+c2+')';$('b').disabled=k<c2;
+if(k>=1000&&!win){win=1;log('Odyssey 9: MISSION ERFÜLLT. 1.000 Keys im Lager. 🎉')}}
+function log(s){var d=document.createElement('div');d.textContent='> '+s;$('l').appendChild(d);$('l').scrollTop=1e9}
+$('j').onclick=function(){k+=pw;if(k>=(m+1)*40&&m<L.length){log(L[m++])}ui()};
+$('a').onclick=function(){k-=c1;pw++;c1=Math.ceil(c1*1.5);ui()};
+$('b').onclick=function(){k-=c2;au+=2;c2=Math.ceil(c2*1.6);ui()};
+setInterval(function(){k+=au/10;if(k>=(m+1)*40&&m<L.length)log(L[m++]);ui()},100);log('Odyssey 9: Systemstart. Keys abbauen.');ui();
+</script>

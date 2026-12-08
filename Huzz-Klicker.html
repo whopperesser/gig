@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Huzz-Klicker</title>
+<style>body{margin:0;background:#2b1b3a;color:#fff;font-family:sans-serif;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#n{font-size:150px;cursor:pointer;position:relative;display:inline-block;margin-top:16px}#n:active{transform:scale(.9)}
+button{font-size:17px;padding:12px;margin:5px;border:0;border-radius:8px;background:#7c3aed;color:#fff}button:disabled{opacity:.4}
+.f{position:absolute;left:50%;top:0;font:bold 20px sans-serif;color:#ffd54a;pointer-events:none;white-space:nowrap;animation:u .9s forwards}
+@keyframes u{to{transform:translate(-50%,-80px);opacity:0}}</style>
+<h2 id="s"></h2><div>Ziel: 10.000.000 huss huss huss</div><div id="n">🍗</div><p id="ps"></p>
+<button id="a"></button><button id="b"></button>
+<script>
+var h=0,pw=1,au=0,c1=25,c2=50,done=0,$=function(i){return document.getElementById(i)};
+function fmt(v){return Math.floor(v).toLocaleString('de-DE')}
+function ui(){$('s').textContent=fmt(h)+' huss';$('ps').textContent=fmt(pw)+' pro Klick · '+fmt(au)+' pro Sekunde';
+$('a').textContent='Mehr Huss x2 ('+fmt(c1)+')';$('a').disabled=h<c1;$('b').textContent='Pommes-Helfer +5/s ('+fmt(c2)+')';$('b').disabled=h<c2;
+if(h>=1e7&&!done){done=1;$('s').textContent='🎉 GEWONNEN! 10 Millionen huss huss huss!'}}
+$('n').onclick=function(){if(done)return;h+=pw;var f=document.createElement('span');f.className='f';f.textContent='huss huss huss';$('n').appendChild(f);setTimeout(function(){f.remove()},900);ui()};
+$('a').onclick=function(){h-=c1;pw*=2;c1=Math.ceil(c1*2.2);ui()};
+$('b').onclick=function(){h-=c2;au+=5;c2=Math.ceil(c2*1.6);ui()};
+setInterval(function(){if(!done){h+=au/10;ui()}},100);ui();
+</script>

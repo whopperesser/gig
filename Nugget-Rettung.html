@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Nugget-Rettung</title>
+<style>body{margin:0;background:#1a1410;color:#f3e6d0;font-family:Georgia,serif;padding:20px;max-width:620px;margin:auto}
+p{font-size:20px;line-height:1.5}button{display:block;width:100%;font-size:18px;padding:14px;margin:10px 0;border:0;border-radius:8px;background:#b45309;color:#fff}</style>
+<p id="t"></p><div id="o"></div>
+<script>
+var S={
+start:{t:'🍗 Du bist ein kleines Chicken Nugget. Gestern Abend haben die Pommes-Menschen deine Frau Nuggetta entführt. Vor dir liegt die Straße zur Pommes-Festung.',o:[['Direkt zum Haupttor','tor'],['Heimlich durch den Ketchup-Graben','graben']]},
+tor:{t:'Am Tor stehen zwei Pommes-Wachen. Sie haben dich noch nicht bemerkt.',o:[['Frontal angreifen','tot'],['Mit einem Dip ablenken','dip']]},
+graben:{t:'Der Ketchup-Graben ist klebrig, aber still. Am Ende führt eine Leiter nach oben und ein Rohr nach rechts.',o:[['Leiter hinauf','turm'],['Durch das Rohr','keller']]},
+dip:{t:'Die Wachen stürzen sich auf den Dip. Du schlüpfst ins Innere der Festung.',o:[['Weiter nach oben','turm']]},
+keller:{t:'Im Keller findest du eine knusprige Rüstung aus Paniermehl. Sie ist stark, aber laut.',o:[['Rüstung anlegen, ab nach oben','turm2']]},
+turm:{t:'Im Turm wartet der Pommes-König. Hinter ihm sitzt Nuggetta in einem Käfig aus Spaghetti.',o:[['Ihn herausfordern','tot'],['Den Käfig heimlich öffnen','ende']]},
+turm2:{t:'Mit der Rüstung bist du fast unverwundbar. Der Pommes-König lässt dich passieren, bevor du auch nur kämpfst.',o:[['Nuggetta befreien','ende']]},
+tot:{t:'Das war zu mutig. Die Pommes waren in der Überzahl. ☠',o:[['Nochmal versuchen','start']]},
+ende:{t:'💛 Nuggetta ist frei! Gemeinsam flieht ihr in den Sonnenuntergang. ENDE.',o:[['Nochmal spielen','start']]}};
+function go(k){document.getElementById('t').textContent=S[k].t;var o=document.getElementById('o');o.innerHTML='';
+S[k].o.forEach(function(a){var b=document.createElement('button');b.textContent=a[0];b.onclick=function(){go(a[1])};o.appendChild(b)})}
+go('start');
+</script>
